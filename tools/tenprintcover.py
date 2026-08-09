@@ -164,7 +164,7 @@ class Image(object):
             """
             total_str = ""
             for c in word:
-                _, _, total_width, _, _, _ = self.context.text_extents(total_str + c + "…")
+                _, _, total_width, _, _, _ = self.context.text_extents((total_str + c + "…").encode('utf-8'))
                 if total_width >= width:
                     return total_str + "…"
                 total_str += c
@@ -184,14 +184,14 @@ class Image(object):
         line = ""
         nlines = 1
         for word in text.split(" "):
-            _, _, line_width, _, _, _ = self.context.text_extents(_join(line, word))
+            _, _, line_width, _, _, _ = self.context.text_extents(_join(line, word).encode('utf-8'))
             if line_width < width:
                 line = _join(line, word)
             else:
                 if not line:
                     # First word of the line extends beyond the line: chop and done.
                     self.context.move_to(w_x, w_y)
-                    self.context.show_text(chop(word))
+                    self.context.show_text(chop(word).encode('utf-8'))
                     return nlines, font_height
                 else:
                     # Filled a line, render it, and move on to the next line.
@@ -203,7 +203,7 @@ class Image(object):
                         return nlines, font_height
                     nlines += 1
         self.context.move_to(w_x, w_y)
-        self.context.show_text(line)
+        self.context.show_text(line.encode('utf-8'))
         return nlines, font_height
 
 
