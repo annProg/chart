@@ -70,7 +70,7 @@ class cover extends plot {
 				$this->format . ' -o ' . $ofile;
 		} else if ($engine == "ten") {
 			if ($this->subtitle == "") $this->subtitle = "Subtitle";
-			$cmd = 'export LANG=zh_CN.UTF-8;tenprintcover.py -t "' . $this->title . '" -a "' . 
+			$cmd = 'export LC_ALL=C.UTF-8; tools/tenprintcover.py -t "' . $this->title . '" -a "' .
 				$this->author . '" -s "' . $this->subtitle . '" -o ' . $this->ofile;
 		}
 		exec($cmd, $out, $res);
